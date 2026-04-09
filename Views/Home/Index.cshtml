@@ -1,0 +1,59 @@
+﻿@{
+    ViewData["Title"] = "Anasayfa";
+}
+
+<div class="container mt-4">
+    <!-- Hoş Geldin Mesajı -->
+    <div class="text-center mb-5">
+        <h1 class="fw-bold text-primary">📊 Personel Uygulamasına Hoş Geldiniz</h1>
+        <p class="lead text-muted">
+            Personel yönetimini kolaylaştıran modern bir platform. Çalışanlarınızı ekleyin, listeleyin ve şirket bilgilerini görüntüleyin.
+        </p>
+    </div>
+
+    <!-- Kartlar -->
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body text-center">
+                    <h5 class="card-title">➕ Personel Ekle</h5>
+                    <p class="card-text">Yeni personel bilgilerini sisteme ekleyin.</p>
+                    <a asp-controller="Personel" asp-action="Ekle" class="btn btn-primary">Ekle</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body text-center">
+                    <h5 class="card-title">👥 Personeller</h5>
+                    <p class="card-text">Tüm personel listesini görüntüleyin.</p>
+                    <a asp-controller="Personel" asp-action="Index" class="btn btn-success">Listele</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body text-center">
+                    <h5 class="card-title">🏢 Şirket Hakkında</h5>
+                    <p class="card-text">Şirketimizin vizyonu, misyonu ve değerleri hakkında bilgi alın.</p>
+                    <a asp-controller="Home" asp-action="Hakkinda" class="btn btn-info">Detaylar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Şirket Açıklaması -->
+    <div class="mt-5 p-4 bg-white shadow-sm rounded">
+        <h3 class="text-primary">🚀 Şirketimizin Vizyonu</h3>
+        <p>
+            PersonelUygulaması, çalışanların yönetimini kolaylaştırmak için geliştirilmiş modern bir platformdur.
+            Vizyonumuz, şirketlerin personel süreçlerini dijitalleştirerek verimliliği artırmak;
+            misyonumuz ise kullanıcı dostu arayüzlerle iş yükünü azaltmaktır.
+        </p>
+        <p>
+            Değerlerimiz: Güvenilirlik, şeffaflık ve yenilikçilik.
+        </p>
+    </div>
+</div>

@@ -1,0 +1,69 @@
+﻿@model IEnumerable<Personel>
+
+@{
+    ViewData["Title"] = "Personeller";
+}
+
+<div class="container mt-4">
+    <h2 class="text-center text-primary fw-bold mb-4">👥 Personel Listesi</h2>
+
+    <!-- Personel Ekle Butonu -->
+    <div class="text-end mb-3">
+        <a asp-action="Ekle" asp-controller="Personel" class="btn btn-success">➕ Yeni Personel Ekle</a>
+    </div>
+
+    <!-- Kart Görünümü -->
+    <div class="row g-4">
+        @foreach (var personel in Model)
+        {
+            <div class="col-md-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body text-center">
+                        <h5 class="card-title text-primary">@personel.Ad @personel.Soyad</h5>
+                        <p class="card-text">
+                            <span class="badge bg-info text-dark">Departman: @personel.Departman</span><br />
+                            <span class="badge bg-warning text-dark">Maaş: ₺@personel.Maas</span>
+                        </p>
+                        <div class="d-flex justify-content-center gap-2 mt-3">
+                            <a asp-action="Detay" asp-route-id="@personel.Id" class="btn btn-outline-info btn-sm">📄 Detay</a>
+                            <a asp-action="Duzenle" asp-route-id="@personel.Id" class="btn btn-outline-warning btn-sm">✏️ Düzenle</a>
+                            <a asp-action="Sil" asp-route-id="@personel.Id" class="btn btn-outline-danger btn-sm">🗑️ Sil</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- Tablo Görünümü -->
+    <div class="mt-5">
+        <h4 class="text-secondary">📊 Personel Tablosu</h4>
+        <table class="table table-striped table-hover shadow-sm">
+            <thead class="table-primary">
+                <tr>
+                    <th>Ad</th>
+                    <th>Soyad</th>
+                    <th>Departman</th>
+                    <th>Maaş</th>
+                    <th>İşlemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var personel in Model)
+                {
+                    <tr>
+                        <td>@personel.Ad</td>
+                        <td>@personel.Soyad</td>
+                        <td>@personel.Departman</td>
+                        <td>₺@personel.Maas</td>
+                        <td>
+                            <a asp-action="Detay" asp-controller="Personel" asp-route-id="@personel.Id" class="btn btn-info btn-sm">Detay</a>
+                            <a asp-action="Duzenle" asp-controller="Personel" asp-route-id="@personel.Id" class="btn btn-warning btn-sm">Düzenle</a>
+                            <a asp-action="Sil" asp-controller="Personel" asp-route-id="@personel.Id" class="btn btn-danger btn-sm">Sil</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

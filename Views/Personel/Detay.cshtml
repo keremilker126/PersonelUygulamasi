@@ -1,0 +1,41 @@
+@model Personel
+
+@{
+    ViewData["Title"] = "Personel Detay";
+}
+
+<div class="container mt-4">
+    <h2 class="text-center text-info fw-bold mb-4">📄 Personel Detay</h2>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h4 class="card-title text-primary">@Model.Ad @Model.Soyad</h4>
+            <p class="card-text">
+                <span class="badge bg-secondary">ID: @Model.Id</span>
+            </p>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item">
+                    <strong>👥 Departman:</strong> @Model.Departman
+                </li>
+                <li class="list-group-item">
+                    <strong>💰 Maaş:</strong> ₺@Model.Maas
+                </li>
+            </ul>
+
+            <div class="mt-3 d-flex justify-content-between">
+                <a asp-action="Duzenle" asp-route-id="@Model.Id" class="btn btn-warning">✏️ Düzenle</a>
+                <a asp-action="Sil" asp-route-id="@Model.Id" class="btn btn-danger">🗑️ Sil</a>
+                <a asp-action="Index" class="btn btn-secondary">↩️ Listeye Dön</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ekstra Bilgi Bölümü -->
+    <div class="mt-4 p-4 bg-light shadow-sm rounded">
+        <h5 class="text-success">ℹ️ Ekstra Bilgi</h5>
+        <p>
+            Bu personel hakkında daha fazla bilgi eklenebilir. Örneğin işe başlama tarihi, pozisyon detayları
+            veya performans notları gibi alanlar ileride buraya eklenebilir.
+        </p>
+    </div>
+</div>

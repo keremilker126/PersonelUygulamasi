@@ -1,0 +1,40 @@
+@model Personel
+
+@{
+    ViewData["Title"] = "Personel Ekle";
+}
+
+<div class="container mt-4">
+    <h2 class="text-center text-primary fw-bold mb-4">➕ Yeni Personel Ekle</h2>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <form asp-action="Ekle" method="post">
+                <div class="mb-3">
+                    <label for="Ad" class="form-label">Ad</label>
+                    <input type="text" name="Ad" id="Ad" class="form-control" placeholder="Adınızı giriniz" />
+                </div>
+
+                <div class="mb-3">
+                    <label for="Soyad" class="form-label">Soyad</label>
+                    <input type="text" name="Soyad" id="Soyad" class="form-control" placeholder="Soyadınızı giriniz" />
+                </div>
+
+                <div class="mb-3">
+                    <label for="Departman" class="form-label">Departman</label>
+                    <input type="text" name="Departman" id="Departman" class="form-control" placeholder="Departmanınızı giriniz" />
+                </div>
+
+                <div class="mb-3">
+                    <label for="Maas" class="form-label">Maaş</label>
+                    <input type="number" step="0.01" name="Maas" id="Maas" class="form-control" placeholder="Maaşınızı giriniz" />
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <button type="submit" class="btn btn-success">💾 Kaydet</button>
+                    <a asp-action="Index" class="btn btn-secondary">↩️ İptal</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

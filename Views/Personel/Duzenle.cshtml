@@ -1,0 +1,42 @@
+@model Personel
+
+@{
+    ViewData["Title"] = "Personel Düzenle";
+}
+
+<div class="container mt-4">
+    <h2 class="text-center text-warning fw-bold mb-4">✏️ Personel Düzenle</h2>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <form asp-action="Duzenle" method="post">
+                <input type="hidden" name="Id" value="@Model.Id" />
+
+                <div class="mb-3">
+                    <label for="Ad" class="form-label">Ad</label>
+                    <input type="text" name="Ad" id="Ad" class="form-control" value="@Model.Ad" />
+                </div>
+
+                <div class="mb-3">
+                    <label for="Soyad" class="form-label">Soyad</label>
+                    <input type="text" name="Soyad" id="Soyad" class="form-control" value="@Model.Soyad" />
+                </div>
+
+                <div class="mb-3">
+                    <label for="Departman" class="form-label">Departman</label>
+                    <input type="text" name="Departman" id="Departman" class="form-control" value="@Model.Departman" />
+                </div>
+
+                <div class="mb-3">
+                    <label for="Maas" class="form-label">Maaş</label>
+                    <input type="number" step="0.01" name="Maas" id="Maas" class="form-control" value="@Model.Maas" />
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <button type="submit" class="btn btn-warning">🔄 Güncelle</button>
+                    <a asp-action="Index" class="btn btn-secondary">↩️ İptal</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
